@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09251d">
+  <meta name="description" content="AURA8 Perfumaria. Descubra fragrâncias que expressam sua personalidade. Sua presença tem essência.">
+
+  <title>AURA8 Perfumaria | Sua presença tem essência</title>
+
+  <style>
+    :root {
+      --green: #09251d;
+      --green-light: #123c2e;
+      --gold: #c9a45c;
+      --cream: #f7f4ed;
+      --white: #ffffff;
+      --text-muted: #69736c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 20px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--green);
+      line-height: 1.6;
+    }
+
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* CABEÇALHO */
+
+    header {
+      min-height: 76px;
+      padding: 15px 7%;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      line-height: 1.2;
+    }
+
+    .logo span {
+      display: block;
+      color: var(--white);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    /* APRESENTAÇÃO PRINCIPAL */
+
+    .hero {
+      min-height: 590px;
+      padding: 90px 8%;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(5, 25, 19, .96),
+          rgba(5, 25, 19, .72)
+        ),
+        url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1800&q=85')
+        center/cover;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.1;
+      font-weight: normal;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 480px;
+      color: #e2e5df;
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 28px;
+      background: var(--gold);
+      color: var(--green);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      letter-spacing: 1px;
+      border: 1px solid var(--gold);
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    /* SOBRE A AURA8 */
+
+    .intro {
+      padding: 85px 8%;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 43px);
+      font-weight: normal;
+      margin-bottom: 18px;
+    }
+
+    .intro p {
+      max-width: 650px;
+      margin: auto;
+      color: #606b63;
+    }
+
+    .gold-line {
+      width: 65px;
+      height: 2px;
+      background: var(--gold);
+      margin: 22px auto;
+    }
+
+    /* CATÁLOGO */
+
+    .catalogo {
+      padding: 75px 7%;
+      background: var(--cream);
+    }
+
+    .catalogo-topo {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .catalogo-topo .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .catalogo-topo h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    .catalogo-topo p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 22px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .produto {
+      background: var(--white);
+      border: 1px solid #e6dfd0;
+      padding: 28px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .produto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(9, 37, 29, .09);
+    }
+
+    .produto-numero {
+      color: #a78342;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* FOTOGRAFIAS */
+
+    .produto-imagem {
+      width: 100%;
+      height: 175px;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      padding: 8px;
+      margin: 16px auto;
+    }
+
+    .produto h3 {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: normal;
+      margin: 10px 0 8px;
+    }
+
+    /* PREÇOS */
+
+    .preco-produto {
+      font-size: 25px;
+      font-weight: bold;
+      color: var(--green);
+      margin: 0 0 15px;
+      letter-spacing: .5px;
+    }
+
+    .preco-produto small {
+      display: block;
+      font-size: 10px;
+      font-weight: normal;
+      color: #a78342;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .produto p {
+      color: var(--text-muted);
+      font-size: 13px;
+      min-height: 42px;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .produto a {
+      display: inline-block;
+      min-width: 145px;
+      padding: 12px 18px;
+      background: var(--green);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1px;
+      border: 1px solid var(--green);
+      transition: .2s;
+    }
+
+    .produto a:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--green);
+    }
+
+    .produto a:focus-visible,
+    nav a:focus-visible,
+    .button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* BENEFÍCIOS */
+
+    .features {
+      background: #eeeae0;
+      padding: 65px 8%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      text-align: center;
+    }
+
+    .feature h3 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: #657067;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      background: var(--green);
+      color: var(--white);
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    footer strong {
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+
+    footer p {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #c7d0c9;
+    }
+
+    /* TABLETS */
+
+    @media (max-width: 850px) {
+      .produtos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* CELULARES */
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        padding: 18px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: 540px;
+        padding: 70px 7%;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        padding: 50px 8%;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .catalogo {
+        padding: 55px 6%;
+      }
+
+      .produtos-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .produto {
+        padding: 25px 20px;
+      }
+
+      .produto-imagem {
+        width: 100%;
+        height: 175px;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .produto h3 {
+        font-size: 22px;
+      }
+
+      .catalogo-topo {
+        margin-bottom: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CABEÇALHO -->
+
+  <header>
+    <div class="logo">
+      AURA8
+      <span>PERFUMARIA</span>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a href="#inicio">INÍCIO</a>
+      <a href="#sobre">A MARCA</a>
+      <a href="#fragrancias">FRAGRÂNCIAS</a>
+      <a href="#contato">CONTATO</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          A essência da sua presença
+        </div>
+
+        <h1>
+          Sua presença<br>
+          tem <span>essência.</span>
+        </h1>
+
+        <p>
+          Descubra fragrâncias que traduzem personalidade,
+          elegância e autenticidade. Encontre a essência
+          que combina com você.
+        </p>
+
+        <a class="button" href="#fragrancias">
+          DESCOBRIR FRAGRÂNCIAS
+        </a>
+
+      </div>
+    </section>
+
+    <!-- SOBRE A MARCA -->
+
+    <section class="intro" id="sobre">
+
+      <div class="eyebrow">
+        Bem-vindo à AURA8
+      </div>
+
+      <h2>
+        Mais que uma fragrância.<br>
+        Uma assinatura pessoal.
+      </h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        Acreditamos que cada pessoa possui uma essência única.
+        A AURA8 nasce para aproximar você de fragrâncias que
+        acompanham momentos, despertam sensações e marcam
+        presenças.
+      </p>
+
+    </section>
+
+    <!-- CATÁLOGO -->
+
+    <section class="catalogo" id="fragrancias">
+
+      <div class="catalogo-topo">
+
+        <div class="eyebrow">
+          Coleção AURA8
+        </div>
+
+        <h2>Encontre sua essência</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+          Conheça algumas fragrâncias selecionadas da LAB 8.
+        </p>
+
+      </div>
+
+      <div class="produtos-grid">
+
+        <!-- PRODUTO 01 -->
+
+        <article class="produto">
+
+          <span class="produto-numero">
+            01 · Essencial
+          </span>
+
+          <img
+            class="produto-imagem"
+            src="imagens/blue-savana.webp"
+            alt="Perfume Blue Savana"
+            loading="lazy"
+          >
+
+          <h3>Blue Savana</h3>
+
+          <div class="preco-produto">
+            <small>Preço especial</small>
+            R$ 169,90
+          </div>
+
+          <p>
+            Conheça os detalhes desta fragrância LAB 8.
+          </p>
+
+          <a
+            href="https://wa.me/5561998743888?text=Ol%C3%A1%2C%20quero%20comprar%20o%20Blue%20Savana%20por%20R%24%20169%2C90."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            COMPRAR PELO WHATSAPP
+          </a>
+
+        </article>
+
+        <!-- PRODUTO 02 -->
+
+        <article class="produto">
+
+          <span class="produto-numero">
+            02 · LAB 8
+          </span>
+
+          <img
+            class="produto-imagem"
+            src="imagens/eau-de-miyako.webp"
+            alt="Perfume Eau de Miyako"
+            loading="lazy"
+          >
+
+          <h3>Eau de Miyako</h3>
+
+          <div class="preco-produto">
+            <small>Preço especial</small>
+            R$ 169,90
+          </div>
+
+          <p>
+            Conheça os detalhes desta fragrância LAB 8.
+          </p>
+
+          <a
+            href="https://wa.me/5561998743888?text=Ol%C3%A1%2C%20quero%20comprar%20o%20Eau%20de%20Miyako%20por%20R%24%20169%2C90."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            COMPRAR PELO WHATSAPP
+          </a>
+
+        </article>
+
+        <!-- PRODUTO 03 -->
+
+        <article class="produto">
+
+          <span class="produto-numero">
+            03 · LAB 8
+          </span>
+
+          <img
+            class="produto-imagem"
+            src="imagens/dolce-blue.webp"
+            alt="Perfume Dolce Blue"
+            loading="lazy"
+          >
+
+          <h3>Dolce Blue</h3>
+
+          <div class="preco-produto">
+            <small>Preço especial</small>
+            R$ 169,90
+          </div>
+
+          <p>
+            Conheça os detalhes desta fragrância LAB 8.
+          </p>
+
+          <a
+            href="https://wa.me/5561998743888?text=Ol%C3%A1%2C%20quero%20comprar%20o%20Dolce%20Blue%20por%20R%24%20169%2C90."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            COMPRAR PELO WHATSAPP
+          </a>
+
+        </article>
+
+        <!-- PRODUTO 04 -->
+
+        <article class="produto">
+
+          <span class="produto-numero">
+            04 · LAB 8
+          </span>
+
+          <img
+            class="produto-imagem"
+            src="imagens/madame-belle.webp"
+            alt="Perfume Madame & Belle"
+            loading="lazy"
+          >
+
+          <h3>Madame &amp; Belle</h3>
+
+          <div class="preco-produto">
+            <small>Preço especial</small>
+            R$ 169,90
+          </div>
+
+          <p>
+            Conheça os detalhes desta fragrância LAB 8.
+          </p>
+
+          <a
+            href="https://wa.me/5561998743888?text=Ol%C3%A1%2C%20quero%20comprar%20Madame%20%26%20Belle%20por%20R%24%20169%2C90."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            COMPRAR PELO WHATSAPP
+          </a>
+
+        </article>
+
+        <!-- PRODUTO 05 -->
+
+        <article class="produto">
+
+          <span class="produto-numero">
+            05 · Niche
+          </span>
+
+          <img
+            class="produto-imagem"
+            src="imagens/effervescent.webp"
+            alt="Perfume Effervescent"
+            loading="lazy"
+          >
+
+          <h3>Effervescent</h3>
+
+          <div class="preco-produto">
+            <small>Linha Niche</small>
+            R$ 189,90
+          </div>
+
+          <p>
+            Conheça esta fragrância da linha Niche LAB 8.
+          </p>
+
+          <a
+            href="https://wa.me/5561998743888?text=Ol%C3%A1%2C%20quero%20comprar%20o%20Effervescent%20por%20R%24%20189%2C90."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            COMPRAR PELO WHATSAPP
+          </a>
+
+        </article>
+
+        <!-- PRODUTO 06 -->
+
+        <article class="produto">
+
+          <span class="produto-numero">
+            06 · Niche
+          </span>
+
+          <img
+            class="produto-imagem"
+            src="imagens/vision.webp"
+            alt="Perfume Vision"
+            loading="lazy"
+          >
+
+          <h3>Vision</h3>
+
+          <div class="preco-produto">
+            <small>Linha Niche</small>
+            R$ 189,90
+          </div>
+
+          <p>
+            Conheça esta fragrância da linha Niche LAB 8.
+          </p>
+
+          <a
+            href="https://wa.me/5561998743888?text=Ol%C3%A1%2C%20quero%20comprar%20o%20Vision%20por%20R%24%20189%2C90."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            COMPRAR PELO WHATSAPP
+          </a>
+
+        </article>
+
+        <!-- PRODUTO 07 -->
+
+        <article class="produto">
+
+          <span class="produto-numero">
+            07 · Niche
+          </span>
+
+          <img
+            class="produto-imagem"
+            src="imagens/sonaty-blue.webp"
+            alt="Perfume Sonaty Blue"
+            loading="lazy"
+          >
+
+          <h3>Sonaty Blue</h3>
+
+          <div class="preco-produto">
+            <small>Linha Niche</small>
+            R$ 189,90
+          </div>
+
+          <p>
+            Conheça esta fragrância da linha Niche LAB 8.
+          </p>
+
+          <a
+            href="https://wa.me/5561998743888?text=Ol%C3%A1%2C%20quero%20comprar%20o%20Sonaty%20Blue%20por%20R%24%20189%2C90."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            COMPRAR PELO WHATSAPP
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- DIFERENCIAIS -->
+
+    <section class="features">
+
+      <div class="feature">
+
+        <h3>Elegância</h3>
+
+        <p>
+          Fragrâncias para acompanhar sua personalidade.
+        </p>
+
+      </div>
+
+      <div class="feature">
+
+        <h3>Autenticidade</h3>
+
+        <p>
+          Uma essência para cada estilo e momento.
+        </p>
+
+      </div>
+
+      <div class="feature">
+
+        <h3>Atendimento</h3>
+
+        <p>
+          Atendimento personalizado pelo WhatsApp.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+
+  <footer id="contato">
+
+    <strong>AURA8 PERFUMARIA</strong>
+
+    <p>Sua presença tem essência.</p>
+
+    <p>Atendimento em todo o Brasil.</p>
+
+    <p>
+      © 2026 AURA8. Todos os direitos reservados.
+    </p>
+
+  </footer>
+
+</body>
+</html>

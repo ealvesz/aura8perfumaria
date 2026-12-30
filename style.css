@@ -1,0 +1,107 @@
+
+.catalogo {
+  padding: 75px 7%;
+  background: #f7f4ed;
+}
+
+.catalogo-topo {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.catalogo-topo h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.produtos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.produto {
+  background: #fff;
+  border: 1px solid #e6dfd0;
+  padding: 28px 22px;
+  text-align: center;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.produto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(9, 37, 29, .09);
+}
+
+.produto-numero {
+  color: #b18b49;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* Imagens dos perfumes */
+.produto-imagem {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  margin: 18px auto;
+  background: #fff;
+}
+
+.produto h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: normal;
+  margin: 14px 0 8px;
+}
+
+.produto p {
+  color: #69736c;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.produto a {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #09251d;
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.produto a:hover {
+  background: #c9a45c;
+  color: #09251d;
+}
+
+@media (max-width: 850px) {
+  .produtos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .catalogo {
+    padding: 55px 6%;
+  }
+
+  .produtos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .produto {
+    padding: 26px 20px;
+  }
+
+  .produto-imagem {
+    height: 250px;
+  }
+}
